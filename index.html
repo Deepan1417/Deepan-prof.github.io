@@ -1,83 +1,259 @@
 <!DOCTYPE html>
-<html data-bs-theme="light" lang="en">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Home - Brand</title>
-    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Cabin:700&amp;display=swap">
-    <link rel="stylesheet" href="assets/fonts/font-awesome.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A question for you</title>
+<meta property="og:title" content="I have a question for you">
+<meta property="og:description" content="Open this when you have a minute.">
+<meta name="theme-color" content="#b3152c">
+<style>
+  :root { --red:#b3152c; --deep:#7d0c1d; --cream:#fff3e4; --ink:#3b0a12; --gold:#ffc56b; --pink:#ff8d9a; }
+  * { box-sizing:border-box; margin:0; }
+  [hidden] { display:none !important; }
+  html, body { height:100%; }
+  body {
+    background:var(--red); color:var(--cream); overflow:hidden; padding:16px 20px;
+    font-family:Georgia, "Iowan Old Style", "Times New Roman", serif;
+    display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
+  }
+  main { width:min(700px,100%); text-align:center; position:relative; z-index:1; }
+  #cat { display:block; margin:0 auto 10px; width:clamp(110px,25vh,210px); height:auto; overflow:visible; }
+  .to { font-style:italic; font-size:clamp(17px,2.6vw,23px); margin-bottom:8px; overflow-wrap:anywhere; }
+  h1 { font-weight:400; font-size:clamp(34px,min(9vw,10vh),76px); line-height:1.05; letter-spacing:-.02em; text-wrap:balance; }
+  .note { min-height:1.5em; margin:14px 0 14px; font-size:clamp(16px,2.2vw,20px); line-height:1.5; }
+  .buttons { display:flex; justify-content:center; align-items:center; gap:28px; min-height:96px; }
+  button, .reply {
+    font:inherit; font-size:20px; line-height:1.2; border-radius:999px; padding:13px 34px; cursor:pointer;
+    border:2px solid var(--cream); touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    white-space:nowrap; text-decoration:none; display:inline-block;
+  }
+  button:focus-visible, .reply:focus-visible { outline:3px solid var(--gold); outline-offset:4px; }
+  #yes, .reply { background:var(--cream); color:var(--ink); }
+  #yes { transform:scale(var(--grow,1)); transition:transform .25s ease, background .2s; }
+  #yes:hover, .reply:hover { background:var(--gold); }
+  #no { background:var(--deep); color:var(--cream); }
+  #no.loose { position:fixed; z-index:5; transition:left .2s ease-out, top .2s ease-out; }
+  #yesText { max-width:34em; margin:16px auto 24px; white-space:pre-line; }
+  #hearts { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+
+  /* The cat shows one face at a time. */
+  .face { display:none; }
+  [data-mood=happy] .happy, [data-mood=shock] .shock, [data-mood=worry] .worry,
+  [data-mood=sad] .sad, [data-mood=joy] .joy { display:block; }
+  #look { transition:transform .12s ease-out; }
+  [data-mood=joy] #look { transform:none !important; }
+  .tear { animation:drip 1.6s ease-in infinite; }
+  .beat { transform-box:fill-box; transform-origin:center; animation:beat 1.1s ease-in-out infinite; }
+  [data-mood=joy] { animation:hop .55s ease-in-out 6 alternate; }
+  @keyframes drip { 0%{transform:translateY(0);opacity:0} 25%{opacity:1} 100%{transform:translateY(24px);opacity:0} }
+  @keyframes beat { 50%{transform:scale(1.1)} }
+  @keyframes hop { to{transform:translateY(-14px)} }
+  @media (max-width:350px), (max-height:460px) { #no.loose { font-size:16px; padding:9px 18px; } }
+  @media (max-height:460px) { #cat { width:84px; margin-bottom:2px; } .note { margin:6px 0; } .buttons { min-height:74px; } }
+  @media (prefers-reduced-motion:reduce) { #yes, #no.loose, #look { transition:none; } .tear, .beat, #cat { animation:none !important; } }
+</style>
 </head>
+<body>
 
-<body id="page-top" data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="77">
-    <nav class="navbar navbar-expand-md fixed-top" id="mainNav">
-        <div class="container"><a class="navbar-brand" href="#">hello</a><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navbarResponsive" type="button" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation" value="Menu"><i class="fa fa-bars"></i></button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item nav-link"><a class="nav-link active" href="#about">About</a></li>
-                    <li class="nav-item nav-link"></li>
-                    <li class="nav-item nav-link"><a class="nav-link" href="#contact">contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <header class="masthead" style="background-image:url('assets/img/intro-bg.jpg');">
-        <div class="intro-body" style="background: url(&quot;assets/img/wallpaper.jpg&quot;);">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-8 mx-auto">
-                        <h1 class="brand-heading">DEEPAN</h1>
-                        <p class="intro-text">I will say what i think</p><a class="btn btn-link btn-circle" role="button" href="#about"></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    <section class="text-center content-section" id="about">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <h2>About grayscale</h2>
-                    <p>Grayscale is a free Bootstrap theme. It can be yours right now, simply download the template on&nbsp;<a href="#">the preview page</a>. The theme is open source, and you can use it for any purpose, personal or commercial.</p>
-                    <p>This theme features stock photos by&nbsp;<a href="#">Gratisography</a>&nbsp;along with a custom Google Maps skin courtesy of&nbsp;<a href="#">Snazzy Maps</a>.</p>
-                    <p>Grayscale includes full HTML, CSS, and custom JavaScript files along with SASS and LESS files for easy customization!</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="text-center download-section content-section" id="download" style="background-image:url('assets/img/downloads-bg.jpg');">
-        <div class="container">
-            <div class="col-lg-8 mx-auto">
-                <h1>Download Grayscale</h1>
-                <p>You can download Grayscale for free on the preview page.</p><button class="btn btn-primary btn-lg btn-default" type="button">visit download page</button>
-            </div>
-        </div>
-    </section>
-    <section class="text-center content-section" id="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <h2>Contact us</h2>
-                    <p>Feel free to leave us a comment on the<a href="#">&nbsp;Grayscale template overview page</a>&nbsp;to give some feedback about this theme!</p>
-                    <ul class="list-inline banner-social-buttons">
-                        <li class="list-inline-item">&nbsp;<button class="btn btn-primary btn-lg btn-default" type="button"><i class="fa fa-google-plus fa-fw"></i><span>&nbsp; Google+</span></button></li>
-                        <li class="list-inline-item">&nbsp;<button class="btn btn-primary btn-lg btn-default" type="button"><i class="fa fa-twitter fa-fw"></i><span>&nbsp;Twitter</span></button></li>
-                        <li class="list-inline-item">&nbsp;<button class="btn btn-primary btn-lg btn-default" type="button"><i class="fa fa-github fa-fw"></i><span>&nbsp;github</span></button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-    <div><iframe allowfullscreen="" frameborder="0" src="https://cdn.bootstrapstudio.io/placeholders/map.html" width="100%" height="450"></iframe></div>
-    <footer>
-        <div class="container text-center">
-            <p>Copyright ©&nbsp;Brand 2024</p>
-        </div>
-    </footer>
-    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="assets/js/grayscale.js"></script>
+<main>
+  <svg id="cat" data-mood="happy" viewBox="0 0 200 190" aria-hidden="true">
+    <path d="M38 84 32 22 82 48ZM162 84l6-62-50 26Z" fill="#fff3e4"/>
+    <path d="M44 62 41 36 63 48ZM156 62l3-26-22 12Z" fill="#ff8d9a"/>
+    <ellipse cx="100" cy="92" rx="72" ry="58" fill="#fff3e4"/>
+    <path d="M100 35v17M84 38l3 14M116 38l-3 14" stroke="#ffc56b" stroke-width="7" stroke-linecap="round"/>
+    <g fill="#ff8d9a" opacity=".65"><ellipse cx="50" cy="108" rx="11" ry="7"/><ellipse cx="150" cy="108" rx="11" ry="7"/></g>
+    <g stroke="#3b0a12" stroke-width="2.5" stroke-linecap="round" opacity=".45"><path d="M16 94l20 4M14 110l22-1M184 94l-20 4M186 110l-22-1"/></g>
+    <g id="look" fill="#3b0a12">
+      <g class="face happy"><circle cx="72" cy="90" r="8"/><circle cx="128" cy="90" r="8"/><circle cx="75" cy="87" r="2.6" fill="#fff"/><circle cx="131" cy="87" r="2.6" fill="#fff"/></g>
+      <g class="face shock"><circle cx="72" cy="88" r="12"/><circle cx="128" cy="88" r="12"/><circle cx="76" cy="84" r="4.5" fill="#fff"/><circle cx="132" cy="84" r="4.5" fill="#fff"/></g>
+      <g class="face worry"><circle cx="72" cy="92" r="9"/><circle cx="128" cy="92" r="9"/><circle cx="75" cy="89" r="3" fill="#fff"/><circle cx="131" cy="89" r="3" fill="#fff"/></g>
+      <g class="face sad"><circle cx="72" cy="91" r="15"/><circle cx="128" cy="91" r="15"/><g fill="#fff"><circle cx="77" cy="85" r="6"/><circle cx="133" cy="85" r="6"/><circle cx="67" cy="97" r="3.2"/><circle cx="123" cy="97" r="3.2"/></g></g>
+    </g>
+    <path d="M94 104h12l-6 7Z" fill="#ff8d9a"/>
+    <g fill="none" stroke="#3b0a12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="face happy" d="M84 113q8 9 16 0 8 9 16 0"/>
+      <ellipse class="face shock" cx="100" cy="122" rx="6" ry="8" fill="#7d0c1d"/>
+      <g class="face worry"><path d="M89 121q5-6 11 0t11 0"/><path d="M60 77l17-6M140 77l-17-6"/></g>
+      <g class="face sad"><path d="M89 123q11-10 22 0"/><path d="M54 74l20-9M146 74l-20-9"/></g>
+      <g class="face joy"><path d="M60 94q12-15 24 0M116 94q12-15 24 0"/><path d="M84 114q16 22 32 0Z" fill="#b3152c"/></g>
+    </g>
+    <g class="face sad"><path class="tear" d="M60 108q-7 10 0 13 7-3 0-13Z" fill="#8fd3ff"/></g>
+    <path class="beat" d="M100 186C62 164 66 138 83 138q12 0 17 11 5-11 17-11c17 0 21 26-17 48Z" fill="#ff5468" stroke="#7d0c1d" stroke-width="3"/>
+    <g fill="#fff3e4" stroke="#e9cdb4" stroke-width="2"><ellipse cx="68" cy="156" rx="14" ry="11"/><ellipse cx="132" cy="156" rx="14" ry="11"/></g>
+  </svg>
+
+  <section id="ask">
+    <p class="to" id="to"></p>
+    <h1 id="question"></h1>
+    <p class="note" id="note" aria-live="polite"></p>
+    <div class="buttons">
+      <button id="yes" type="button"></button>
+      <button id="no" type="button"></button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="yesTitle" tabindex="-1" style="outline:none"></h1>
+    <p class="note" id="yesText"></p>
+    <a class="reply" id="reply" target="_blank" rel="noopener"></a>
+  </section>
+</main>
+
+<canvas id="hearts" aria-hidden="true"></canvas>
+
+<script>
+/* ============ CHANGE THESE WORDS ============
+   Keep the "quote marks" and the commas.      */
+const HER_NAME   = "";                          // her first name, for example "Asha"
+const QUESTION   = "Will you be my girlfriend?";
+const YES_BUTTON = "Yes";
+const NO_BUTTON  = "No";
+const YES_TITLE  = "You said yes!";
+const YES_TEXT   = "You just made my whole year.\nDinner is on me. You pick the place.";
+
+// The button at the end opens WhatsApp with this message ready for her to send.
+const REPLY_BUTTON  = "Send me your answer";
+const REPLY_MESSAGE = "I said yes!";
+const MY_WHATSAPP   = "";                       // optional: country code + number, digits only.
+                                                // Leave empty and she picks your chat herself.
+
+// What the page says, and what the No button says, each time it escapes.
+const NO_LINES = [
+  ["Oops, it slipped.",                         "No"],
+  ["That button is a little shy.",              "Nope"],
+  ["The cat saw that.",                         "Not here"],
+  ["Now look at his face.",                     "Too slow"],
+  ["He practised holding that heart all week.", "Missed me"],
+  ["The other button is standing very still.",  "Still no?"],
+  ["Look how big Yes is getting.",              "Can't catch me"]
+];
+/* ============================================ */
+
+const $ = id => document.getElementById(id);
+const yes = $("yes"), no = $("no"), cat = $("cat");
+$("to").textContent = HER_NAME.trim() ? "Dear " + HER_NAME.trim() + "," : "Hey you,";
+$("question").textContent = QUESTION;
+yes.textContent = YES_BUTTON;
+no.textContent = NO_BUTTON;
+$("yesTitle").textContent = YES_TITLE;
+$("yesText").textContent = YES_TEXT;
+$("reply").textContent = REPLY_BUTTON;
+$("reply").href = "https://wa.me/" + MY_WHATSAPP.replace(/\D/g, "") + "?text=" + encodeURIComponent(REPLY_MESSAGE);
+
+let dodges = 0, lastDodge = 0;
+
+function dodge(px, py) {
+  const now = performance.now();
+  if (now - lastDodge < 120) return;
+  lastDodge = now;
+
+  if (!no.classList.contains("loose")) {
+    // Pin it where it is, then let it run around the whole window.
+    const r = no.getBoundingClientRect();
+    no.style.left = r.left + "px";
+    no.style.top = r.top + "px";
+    document.body.appendChild(no);
+    no.classList.add("loose");
+    no.getBoundingClientRect();
+  }
+
+  const [line, label] = NO_LINES[dodges % NO_LINES.length];
+  dodges++;
+  $("note").textContent = line;
+  no.textContent = label;
+  cat.dataset.mood = dodges < 3 ? "shock" : dodges < 6 ? "worry" : "sad";
+  yes.style.setProperty("--grow", Math.min(1 + dodges * 0.07, maxGrow()));
+  place(px, py);
+}
+
+// Yes grows less on small screens, so there is still room to run.
+function maxGrow() { return innerHeight < 460 ? 1.2 : innerWidth < 350 || innerHeight < 600 ? 1.35 : 1.7; }
+
+// Pick a free spot far from the pointer, off the cat, the text and the Yes button.
+function place(px, py) {
+  const w = no.offsetWidth, h = no.offsetHeight, pad = 12, gap = 10;
+  const maxX = Math.max(pad, innerWidth - w - pad), maxY = Math.max(pad, innerHeight - h - pad);
+  const m = (maxGrow() - 1) / 2 + 0.01, y0 = yes.offsetWidth * m, y1 = yes.offsetHeight * m;   // room for Yes to finish growing
+  const boxes = [cat, $("to"), $("question"), $("note")].map(e => e.getBoundingClientRect());
+  const b = $("ask").querySelector(".buttons").getBoundingClientRect(), v = yes.getBoundingClientRect();
+  const cx = b.left + b.width / 2, cy = v.top + v.height / 2;
+  boxes.push({ left: cx - yes.offsetWidth / 2 - y0, right: cx + yes.offsetWidth / 2 + y0,
+               top: cy - yes.offsetHeight / 2 - y1, bottom: cy + yes.offsetHeight / 2 + y1 });
+  let best = null;
+  for (let i = 0; i < 150; i++) {
+    const x = pad + Math.random() * (maxX - pad), y = pad + Math.random() * (maxY - pad);
+    const far = Math.hypot(x + w / 2 - px, y + h / 2 - py);
+    const hits = boxes.filter(q => x < q.right + gap && x + w > q.left - gap && y < q.bottom + gap && y + h > q.top - gap).length;
+    const score = Math.min(far, 260) + Math.random() * 60 - hits * 1000 - (far < 90 ? 5000 : far < 130 ? 500 : 0);
+    if (!best || score > best.score) best = { x, y, score };
+  }
+  no.style.left = best.x + "px";
+  no.style.top = best.y + "px";
+}
+
+// Mouse: run before the pointer reaches the button. The cat watches the pointer.
+addEventListener("pointermove", e => {
+  if ($("ask").hidden) return;
+  const c = cat.getBoundingClientRect();
+  const lx = e.clientX - c.left - c.width / 2, ly = e.clientY - c.top - c.height / 2, d = Math.hypot(lx, ly) || 1;
+  $("look").style.transform = `translate(${lx / d * 5}px, ${ly / d * 4}px)`;
+  if (e.pointerType === "touch") return;
+  const r = no.getBoundingClientRect();
+  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+  const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+  // Before the first escape Yes sits right beside it, so only react when close.
+  if (Math.hypot(dx, dy) < (dodges ? 45 : 12)) dodge(e.clientX, e.clientY);
+});
+// Phones and keyboards: run when tapped or pressed.
+no.addEventListener("pointerdown", e => { e.preventDefault(); dodge(e.clientX, e.clientY); });
+no.addEventListener("click", e => {
+  e.preventDefault();
+  const r = no.getBoundingClientRect();
+  dodge(r.left + r.width / 2, r.top + r.height / 2);
+});
+addEventListener("resize", () => {
+  if (!no.classList.contains("loose") || $("ask").hidden) return;
+  yes.style.setProperty("--grow", Math.min(1 + dodges * 0.07, maxGrow()));
+  place(-999, -999);
+});
+
+yes.addEventListener("click", () => {
+  $("ask").hidden = true;
+  no.hidden = true;
+  $("done").hidden = false;
+  cat.dataset.mood = "joy";
+  $("yesTitle").focus();
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) rainHearts();
+});
+
+function rainHearts() {
+  const c = $("hearts"), g = c.getContext("2d"), d = Math.min(devicePixelRatio || 1, 2);
+  let W, H;
+  const fit = () => { W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; g.scale(d, d); };
+  fit(); addEventListener("resize", fit);
+  const colors = ["#ffc56b", "#ff8d9a", "#ff5468", "#7d0c1d"];
+  const hearts = Array.from({ length: Math.min(110, 40 + W / 12) }, () => ({
+    x: Math.random(), y: -30 - Math.random() * H, s: 8 + Math.random() * 16,
+    v: 2.2 + Math.random() * 3, w: Math.random() * 6, c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  const shape = new Path2D("M0 .9C-1.3 0-1-.9-.45-.9-.2-.9 0-.7 0-.5 0-.7.2-.9.45-.9 1-.9 1.3 0 0 .9Z");
+  const start = performance.now();
+  let last = start;
+  requestAnimationFrame(function frame(t) {
+    const k = Math.min(Math.max(t - last, 0) / 16.7, 3); last = t;
+    g.clearRect(0, 0, W, H);
+    let alive = false;
+    for (const h of hearts) {
+      h.y += h.v * k; h.w += .04 * k;
+      if (h.y > H + 30 && t - start < 6000) h.y = -30;
+      if (h.y < H + 30) alive = true;
+      g.save(); g.translate(h.x * W + Math.sin(h.w) * 14, h.y); g.rotate(Math.sin(h.w) * .35);
+      g.scale(h.s, h.s); g.fillStyle = h.c; g.fill(shape); g.restore();
+    }
+    if (alive) requestAnimationFrame(frame);
+  });
+}
+</script>
 </body>
-
 </html>
